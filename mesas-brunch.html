@@ -107,21 +107,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mesa.vendida .num{display:none}
 .mesa.vendida .equis{display:block}
 
-/* lista por zona */
+/* lista de precios: una fila por precio; tocar una fila escoge una mesa de ese rango */
 .clave{grid-area:clave;margin-top:clamp(16px,2vw,22px);border-top:1px solid var(--raya)}
-.c-cab{display:flex;justify-content:space-between;gap:14px;padding-top:12px;margin-bottom:-3px;color:var(--tenue);font-size:15px}
-.grupo{padding:13px 0 10px;border-bottom:1px solid var(--raya)}
-.g-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px}
-.g-nom{display:flex;align-items:center;gap:10px;font-size:17px}
-.g-tag{flex:none;background:#63D694;color:#052016;font-weight:700;font-size:16px;line-height:1;padding:7px 11px 8px;border-radius:7px;white-space:nowrap}
+.c-cab{display:flex;justify-content:space-between;gap:14px;padding:12px 0 9px;color:var(--tenue);font-size:15px}
+.grupo{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;padding:10px 0 10px;border-top:1px solid var(--raya);text-align:left}
+.g-nom{display:flex;align-items:center;gap:12px;font-size:17px;min-width:0}
+.g-nom span:last-child{transition:color .18s}
+.g-tag{flex:none;min-width:78px;text-align:center;background:#63D694;color:#052016;font-weight:700;font-size:16px;line-height:1;padding:7px 9px 8px;border-radius:7px;white-space:nowrap;transition:background .18s}
 .g-pre{color:var(--tenue);font-size:16px;text-align:right;white-space:nowrap}
 .g-pre b{color:var(--hueso);font-size:18px}
-.nums{display:flex;flex-wrap:wrap;gap:2px 0;margin:8px 0 0 -9px}
-.nums button{min-width:35px;height:34px;padding:0 9px;font-weight:700;font-size:16px;color:var(--hueso);border-radius:8px;transition:background .18s,color .18s}
-@media (hover:hover){.nums button:not(.no):hover{background:rgba(218,253,85,.16);color:var(--lima)}}
-.nums button.viva{background:rgba(218,253,85,.16);color:var(--lima)}
-.nums button.sel{background:var(--lima);color:#06150F}
-.nums button.no{color:rgba(238,232,218,.3);text-decoration:line-through;font-weight:300}
+@media (hover:hover){.grupo:not(.no):hover .g-tag{background:var(--lima)}.grupo:not(.no):hover .g-nom span:last-child{color:var(--lima)}}
+.grupo:focus-visible{outline:2px solid var(--hueso);outline-offset:3px;border-radius:6px}
+.grupo.con .g-tag{background:var(--lima)}
+.grupo.no{cursor:default}
+.grupo.no .g-tag{background:#143A2B;color:rgba(238,232,218,.45)}
+.grupo.no .g-nom span:last-child,.grupo.no .g-pre,.grupo.no .g-pre b{color:rgba(238,232,218,.38)}
 
 /* mesa escogida */
 .panel{grid-area:panel;margin-top:clamp(18px,2.2vw,26px);padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--raya)}
@@ -133,7 +133,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .p-mesa{font-weight:300;font-size:clamp(34px,3.3vw,46px);line-height:1;letter-spacing:-.012em}
 .p-x{width:34px;height:34px;display:grid;place-items:center;margin-right:-8px;border-radius:50%}
 .p-x svg{width:14px;height:14px;fill:none;stroke:var(--hueso);stroke-width:1.5;opacity:.7}
-.p-det{margin-top:8px;color:var(--tenue)}
+.p-det{margin-top:8px;color:var(--tenue);text-wrap:balance}
 .p-det b{color:var(--hueso)}
 .reservar{margin-top:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--lima);color:#06150F;text-decoration:none;font-weight:700;font-size:18px;line-height:1;padding:18px 20px 19px;border-radius:999px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .reservar svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8}
@@ -213,7 +213,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <polygon class="muro-linea" points="70,96 1010,96 1010,984 531.1,984 531.1,783 70,783"/>
 <rect class="puerta" x="571.5" y="73" width="80.0" height="31"/>
 <path class="flecha" d="M611.5,40v58M599.5,84l12,15,12-15"/>
-<text class="rot rot-ch" x="611.5" y="27">Entrada</text>
+<text class="rot rot-ch" x="611.5" y="27">Entrance</text>
 <rect class="cantero" x="947.3" y="103.1" width="56.8" height="875"/>
 <rect class="cantero" x="726.2" y="929.6" width="277.9" height="48.5"/>
 <rect class="cantero" x="538.2" y="929.6" width="99.3" height="48.5"/>
@@ -347,39 +347,39 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <rect class="silla" x="852.2" y="854.4" width="13" height="13" rx="4"/>
 <rect class="banca" x="910.7" y="752.2" width="24.8" height="131.2" rx="7"/>
 <rect class="banca" x="910.7" y="191.8" width="24.8" height="131.2" rx="7"/>
-<text class="rot rot-terraza" transform="translate(921 536) rotate(-90)">Terraza</text>
+<text class="rot rot-terraza" transform="translate(921 536) rotate(-90)">Terrace</text>
 <g id="mesas">
-<g class="mesa" data-n="1" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 1"><rect class="toque" x="77.2" y="158.8" width="42.4" height="75.5"/><rect class="canto" x="84.2" y="169.8" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="165.8" width="28.4" height="61.5" rx="7"/><text class="num" x="98.4" y="197.2">1</text><path class="equis" d="M91,189.2L105.8,203.9M105.8,189.2L91,203.9"/></g></g>
-<g class="mesa" data-n="5" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 5"><rect class="toque" x="191.9" y="175.3" width="74.3" height="42.4"/><rect class="canto" x="198.9" y="186.3" width="60.3" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="198.9" y="182.3" width="60.3" height="28.4" rx="7"/><text class="num" x="229.1" y="197.1">5</text><path class="equis" d="M221.7,189.1L236.4,203.9M236.4,189.1L221.7,203.9"/></g></g>
-<g class="mesa" data-n="6" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 6"><rect class="toque" x="262.8" y="175.3" width="74.3" height="42.4"/><rect class="canto" x="269.8" y="186.3" width="60.3" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="269.8" y="182.3" width="60.3" height="28.4" rx="7"/><text class="num" x="299.9" y="197.1">6</text><path class="equis" d="M292.6,189.1L307.3,203.9M307.3,189.1L292.6,203.9"/></g></g>
-<g class="mesa" data-n="7" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 7"><rect class="toque" x="332.6" y="175.3" width="75.5" height="42.4"/><rect class="canto" x="339.6" y="186.3" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="339.6" y="182.3" width="61.5" height="28.4" rx="7"/><text class="num" x="370.4" y="197.1">7</text><path class="equis" d="M363,189.1L377.7,203.9M377.7,189.1L363,203.9"/></g></g>
-<g class="mesa" data-n="8" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 8"><rect class="toque" x="403.5" y="175.3" width="75.5" height="42.4"/><rect class="canto" x="410.5" y="186.3" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="410.5" y="182.3" width="61.5" height="28.4" rx="7"/><text class="num" x="441.2" y="197.1">8</text><path class="equis" d="M433.9,189.1L448.6,203.9M448.6,189.1L433.9,203.9"/></g></g>
-<g class="mesa" data-n="9" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 9"><rect class="toque" x="474.5" y="175.3" width="75.5" height="42.4"/><rect class="canto" x="481.5" y="186.3" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="481.5" y="182.3" width="61.5" height="28.4" rx="7"/><text class="num" x="512.2" y="197.1">9</text><path class="equis" d="M504.9,189.1L519.6,203.9M519.6,189.1L504.9,203.9"/></g></g>
-<g class="mesa" data-n="15" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 15"><rect class="toque" x="637.6" y="189.5" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="200.5" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="196.5" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="227.8">15</text><path class="equis" d="M651.4,219.9L666.2,234.6M666.2,219.9L651.4,234.6"/></g></g>
-<g class="mesa" data-n="20" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 20"><rect class="toque" x="684.9" y="189.5" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="200.5" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="196.5" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="227.8">20</text><path class="equis" d="M698.7,219.9L713.5,234.6M713.5,219.9L698.7,234.6"/></g></g>
-<g class="mesa" data-n="25" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 25"><rect class="toque" x="767.7" y="193.1" width="42.4" height="129.9"/><rect class="canto" x="774.7" y="204.1" width="28.4" height="115.9" rx="7"/><g class="tapa"><rect class="cara" x="774.7" y="200.1" width="28.4" height="115.9" rx="7"/><text class="num" x="788.9" y="258.7">25</text><path class="equis" d="M781.5,250.7L796.3,265.4M796.3,250.7L781.5,265.4"/></g></g>
-<g class="mesa" data-n="26" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 26"><rect class="toque" x="864.7" y="193.1" width="43.6" height="128.7"/><rect class="canto" x="871.7" y="204.1" width="29.6" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="871.7" y="200.1" width="29.6" height="114.7" rx="7"/><text class="num" x="886.5" y="258.1">26</text><path class="equis" d="M878.8,249.8L894.2,265.1M894.2,249.8L878.8,265.1"/></g></g>
-<g class="mesa" data-n="2" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 2"><rect class="toque" x="77.2" y="304.2" width="42.4" height="76.7"/><rect class="canto" x="84.2" y="315.2" width="28.4" height="62.7" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="311.2" width="28.4" height="62.7" rx="7"/><text class="num" x="98.4" y="343.2">2</text><path class="equis" d="M91,335.2L105.8,349.9M105.8,335.2L91,349.9"/></g></g>
-<g class="mesa" data-n="16" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 16"><rect class="toque" x="637.6" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="374.5">16</text><path class="equis" d="M651.4,366.5L666.2,381.2M666.2,366.5L651.4,381.2"/></g></g>
-<g class="mesa" data-n="21" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 21"><rect class="toque" x="684.9" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="374.5">21</text><path class="equis" d="M698.7,366.5L713.5,381.2M713.5,366.5L698.7,381.2"/></g></g>
-<g class="mesa" data-n="27" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 27"><rect class="toque" x="850.5" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="857.5" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="857.5" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="871.7" y="374.5">27</text><path class="equis" d="M864.3,366.5L879.1,381.2M879.1,366.5L864.3,381.2"/></g></g>
-<g class="mesa" data-n="3" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 3"><rect class="toque" x="77.2" y="385.8" width="42.4" height="76.7"/><rect class="canto" x="84.2" y="396.8" width="28.4" height="62.7" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="392.8" width="28.4" height="62.7" rx="7"/><text class="num" x="98.4" y="424.8">3</text><path class="equis" d="M91,416.8L105.8,431.5M105.8,416.8L91,431.5"/></g></g>
-<g class="mesa" data-n="17" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 17"><rect class="toque" x="637.6" y="417.7" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="428.7" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="424.7" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="456.1">17</text><path class="equis" d="M651.4,448.1L666.2,462.8M666.2,448.1L651.4,462.8"/></g></g>
-<g class="mesa" data-n="22" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 22"><rect class="toque" x="684.9" y="417.7" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="428.7" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="424.7" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="456.1">22</text><path class="equis" d="M698.7,448.1L713.5,462.8M713.5,448.1L698.7,462.8"/></g></g>
-<g class="mesa" data-n="28" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 28"><rect class="toque" x="773.6" y="422.4" width="42.4" height="128.7"/><rect class="canto" x="780.6" y="433.4" width="28.4" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="780.6" y="429.4" width="28.4" height="114.7" rx="7"/><text class="num" x="794.8" y="487.4">28</text><path class="equis" d="M787.4,479.4L802.2,494.1M802.2,479.4L787.4,494.1"/></g></g>
-<g class="mesa" data-n="10" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 10"><rect class="toque" x="262.8" y="563.1" width="74.3" height="43.6"/><rect class="canto" x="269.8" y="574.1" width="60.3" height="29.6" rx="7"/><g class="tapa"><rect class="cara" x="269.8" y="570.1" width="60.3" height="29.6" rx="7"/><text class="num" x="299.9" y="585.5">10</text><path class="equis" d="M292.3,577.2L307.6,592.6M307.6,577.2L292.3,592.6"/></g></g>
-<g class="mesa" data-n="11" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 11"><rect class="toque" x="332.6" y="563.1" width="75.5" height="43.6"/><rect class="canto" x="339.6" y="574.1" width="61.5" height="29.6" rx="7"/><g class="tapa"><rect class="cara" x="339.6" y="570.1" width="61.5" height="29.6" rx="7"/><text class="num" x="370.4" y="585.5">11</text><path class="equis" d="M362.7,577.2L378,592.6M378,577.2L362.7,592.6"/></g></g>
-<g class="mesa" data-n="12" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 12"><rect class="toque" x="403.5" y="563.1" width="75.5" height="43.6"/><rect class="canto" x="410.5" y="574.1" width="61.5" height="29.6" rx="7"/><g class="tapa"><rect class="cara" x="410.5" y="570.1" width="61.5" height="29.6" rx="7"/><text class="num" x="441.2" y="585.5">12</text><path class="equis" d="M433.6,577.2L448.9,592.6M448.9,577.2L433.6,592.6"/></g></g>
-<g class="mesa" data-n="18" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 18"><rect class="toque" x="637.6" y="564.3" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="575.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="571.3" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="602.6">18</text><path class="equis" d="M651.4,594.7L666.2,609.4M666.2,594.7L651.4,609.4"/></g></g>
-<g class="mesa" data-n="23" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 23"><rect class="toque" x="684.9" y="564.3" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="575.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="571.3" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="602.6">23</text><path class="equis" d="M698.7,594.7L713.5,609.4M713.5,594.7L698.7,609.4"/></g></g>
-<g class="mesa" data-n="4" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 4"><rect class="toque" x="77.2" y="603.3" width="42.4" height="75.5"/><rect class="canto" x="84.2" y="614.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="610.3" width="28.4" height="61.5" rx="7"/><text class="num" x="98.4" y="641.6">4</text><path class="equis" d="M91,633.7L105.8,648.4M105.8,633.7L91,648.4"/></g></g>
-<g class="mesa" data-n="29" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 29"><rect class="toque" x="850.5" y="635.3" width="43.6" height="75.5"/><rect class="canto" x="857.5" y="646.3" width="29.6" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="857.5" y="642.3" width="29.6" height="61.5" rx="7"/><text class="num" x="872.3" y="673.6">29</text><path class="equis" d="M864.6,665.4L880,680.7M880,665.4L864.6,680.7"/></g></g>
-<g class="mesa" data-n="13" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 13"><rect class="toque" x="196.1" y="687" width="75.5" height="42.4"/><rect class="canto" x="203.1" y="698" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="203.1" y="694" width="61.5" height="28.4" rx="7"/><text class="num" x="233.8" y="708.8">13</text><path class="equis" d="M226.4,700.8L241.2,715.6M241.2,700.8L226.4,715.6"/></g></g>
-<g class="mesa" data-n="14" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 14"><rect class="toque" x="443.1" y="687" width="75.5" height="42.4"/><rect class="canto" x="450.1" y="698" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="450.1" y="694" width="61.5" height="28.4" rx="7"/><text class="num" x="480.8" y="708.8">14</text><path class="equis" d="M473.4,700.8L488.2,715.6M488.2,700.8L473.4,715.6"/></g></g>
-<g class="mesa" data-n="19" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 19"><rect class="toque" x="636.5" y="710.9" width="42.4" height="75.5"/><rect class="canto" x="643.5" y="721.9" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="643.5" y="717.9" width="28.4" height="61.5" rx="7"/><text class="num" x="657.7" y="749.2">19</text><path class="equis" d="M650.3,741.3L665.1,756M665.1,741.3L650.3,756"/></g></g>
-<g class="mesa" data-n="24" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 24"><rect class="toque" x="682.6" y="710.9" width="42.4" height="75.5"/><rect class="canto" x="689.6" y="721.9" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="689.6" y="717.9" width="28.4" height="61.5" rx="7"/><text class="num" x="703.8" y="749.2">24</text><path class="equis" d="M696.4,741.3L711.2,756M711.2,741.3L696.4,756"/></g></g>
-<g class="mesa" data-n="30" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 30"><rect class="toque" x="773.6" y="753.5" width="43.6" height="128.7"/><rect class="canto" x="780.6" y="764.5" width="29.6" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="780.6" y="760.5" width="29.6" height="114.7" rx="7"/><text class="num" x="795.4" y="818.5">30</text><path class="equis" d="M787.7,810.2L803.1,825.5M803.1,810.2L787.7,825.5"/></g></g>
-<g class="mesa" data-n="31" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 31"><rect class="toque" x="864.7" y="753.5" width="42.4" height="128.7"/><rect class="canto" x="871.7" y="764.5" width="28.4" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="871.7" y="760.5" width="28.4" height="114.7" rx="7"/><text class="num" x="885.9" y="818.5">31</text><path class="equis" d="M878.5,810.5L893.3,825.2M893.3,810.5L878.5,825.2"/></g></g>
+<g class="mesa" data-n="16" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 16"><rect class="toque" x="77.2" y="158.8" width="42.4" height="75.5"/><rect class="canto" x="84.2" y="169.8" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="165.8" width="28.4" height="61.5" rx="7"/><text class="num" x="98.4" y="197.2">16</text><path class="equis" d="M91,189.2L105.8,203.9M105.8,189.2L91,203.9"/></g></g>
+<g class="mesa" data-n="11" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 11"><rect class="toque" x="191.9" y="175.3" width="74.3" height="42.4"/><rect class="canto" x="198.9" y="186.3" width="60.3" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="198.9" y="182.3" width="60.3" height="28.4" rx="7"/><text class="num" x="229.1" y="197.1">11</text><path class="equis" d="M221.7,189.1L236.4,203.9M236.4,189.1L221.7,203.9"/></g></g>
+<g class="mesa" data-n="12" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 12"><rect class="toque" x="262.8" y="175.3" width="74.3" height="42.4"/><rect class="canto" x="269.8" y="186.3" width="60.3" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="269.8" y="182.3" width="60.3" height="28.4" rx="7"/><text class="num" x="299.9" y="197.1">12</text><path class="equis" d="M292.6,189.1L307.3,203.9M307.3,189.1L292.6,203.9"/></g></g>
+<g class="mesa" data-n="13" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 13"><rect class="toque" x="332.6" y="175.3" width="75.5" height="42.4"/><rect class="canto" x="339.6" y="186.3" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="339.6" y="182.3" width="61.5" height="28.4" rx="7"/><text class="num" x="370.4" y="197.1">13</text><path class="equis" d="M363,189.1L377.7,203.9M377.7,189.1L363,203.9"/></g></g>
+<g class="mesa" data-n="14" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 14"><rect class="toque" x="403.5" y="175.3" width="75.5" height="42.4"/><rect class="canto" x="410.5" y="186.3" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="410.5" y="182.3" width="61.5" height="28.4" rx="7"/><text class="num" x="441.2" y="197.1">14</text><path class="equis" d="M433.9,189.1L448.6,203.9M448.6,189.1L433.9,203.9"/></g></g>
+<g class="mesa" data-n="15" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 15"><rect class="toque" x="474.5" y="175.3" width="75.5" height="42.4"/><rect class="canto" x="481.5" y="186.3" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="481.5" y="182.3" width="61.5" height="28.4" rx="7"/><text class="num" x="512.2" y="197.1">15</text><path class="equis" d="M504.9,189.1L519.6,203.9M519.6,189.1L504.9,203.9"/></g></g>
+<g class="mesa" data-n="20" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 20"><rect class="toque" x="637.6" y="189.5" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="200.5" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="196.5" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="227.8">20</text><path class="equis" d="M651.4,219.9L666.2,234.6M666.2,219.9L651.4,234.6"/></g></g>
+<g class="mesa" data-n="21" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 21"><rect class="toque" x="684.9" y="189.5" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="200.5" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="196.5" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="227.8">21</text><path class="equis" d="M698.7,219.9L713.5,234.6M713.5,219.9L698.7,234.6"/></g></g>
+<g class="mesa" data-n="6" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 6"><rect class="toque" x="767.7" y="193.1" width="42.4" height="129.9"/><rect class="canto" x="774.7" y="204.1" width="28.4" height="115.9" rx="7"/><g class="tapa"><rect class="cara" x="774.7" y="200.1" width="28.4" height="115.9" rx="7"/><text class="num" x="788.9" y="258.7">6</text><path class="equis" d="M781.5,250.7L796.3,265.4M796.3,250.7L781.5,265.4"/></g></g>
+<g class="mesa" data-n="7" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 7"><rect class="toque" x="864.7" y="193.1" width="43.6" height="128.7"/><rect class="canto" x="871.7" y="204.1" width="29.6" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="871.7" y="200.1" width="29.6" height="114.7" rx="7"/><text class="num" x="886.5" y="258.1">7</text><path class="equis" d="M878.8,249.8L894.2,265.1M894.2,249.8L878.8,265.1"/></g></g>
+<g class="mesa" data-n="17" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 17"><rect class="toque" x="77.2" y="304.2" width="42.4" height="76.7"/><rect class="canto" x="84.2" y="315.2" width="28.4" height="62.7" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="311.2" width="28.4" height="62.7" rx="7"/><text class="num" x="98.4" y="343.2">17</text><path class="equis" d="M91,335.2L105.8,349.9M105.8,335.2L91,349.9"/></g></g>
+<g class="mesa" data-n="22" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 22"><rect class="toque" x="637.6" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="374.5">22</text><path class="equis" d="M651.4,366.5L666.2,381.2M666.2,366.5L651.4,381.2"/></g></g>
+<g class="mesa" data-n="23" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 23"><rect class="toque" x="684.9" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="374.5">23</text><path class="equis" d="M698.7,366.5L713.5,381.2M713.5,366.5L698.7,381.2"/></g></g>
+<g class="mesa" data-n="24" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 24"><rect class="toque" x="850.5" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="857.5" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="857.5" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="871.7" y="374.5">24</text><path class="equis" d="M864.3,366.5L879.1,381.2M879.1,366.5L864.3,381.2"/></g></g>
+<g class="mesa" data-n="18" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 18"><rect class="toque" x="77.2" y="385.8" width="42.4" height="76.7"/><rect class="canto" x="84.2" y="396.8" width="28.4" height="62.7" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="392.8" width="28.4" height="62.7" rx="7"/><text class="num" x="98.4" y="424.8">18</text><path class="equis" d="M91,416.8L105.8,431.5M105.8,416.8L91,431.5"/></g></g>
+<g class="mesa" data-n="26" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 26"><rect class="toque" x="637.6" y="417.7" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="428.7" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="424.7" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="456.1">26</text><path class="equis" d="M651.4,448.1L666.2,462.8M666.2,448.1L651.4,462.8"/></g></g>
+<g class="mesa" data-n="27" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 27"><rect class="toque" x="684.9" y="417.7" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="428.7" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="424.7" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="456.1">27</text><path class="equis" d="M698.7,448.1L713.5,462.8M713.5,448.1L698.7,462.8"/></g></g>
+<g class="mesa" data-n="8" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 8"><rect class="toque" x="773.6" y="422.4" width="42.4" height="128.7"/><rect class="canto" x="780.6" y="433.4" width="28.4" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="780.6" y="429.4" width="28.4" height="114.7" rx="7"/><text class="num" x="794.8" y="487.4">8</text><path class="equis" d="M787.4,479.4L802.2,494.1M802.2,479.4L787.4,494.1"/></g></g>
+<g class="mesa" data-n="3" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 3"><rect class="toque" x="262.8" y="563.1" width="74.3" height="43.6"/><rect class="canto" x="269.8" y="574.1" width="60.3" height="29.6" rx="7"/><g class="tapa"><rect class="cara" x="269.8" y="570.1" width="60.3" height="29.6" rx="7"/><text class="num" x="299.9" y="585.5">3</text><path class="equis" d="M292.3,577.2L307.6,592.6M307.6,577.2L292.3,592.6"/></g></g>
+<g class="mesa" data-n="4" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 4"><rect class="toque" x="332.6" y="563.1" width="75.5" height="43.6"/><rect class="canto" x="339.6" y="574.1" width="61.5" height="29.6" rx="7"/><g class="tapa"><rect class="cara" x="339.6" y="570.1" width="61.5" height="29.6" rx="7"/><text class="num" x="370.4" y="585.5">4</text><path class="equis" d="M362.7,577.2L378,592.6M378,577.2L362.7,592.6"/></g></g>
+<g class="mesa" data-n="5" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 5"><rect class="toque" x="403.5" y="563.1" width="75.5" height="43.6"/><rect class="canto" x="410.5" y="574.1" width="61.5" height="29.6" rx="7"/><g class="tapa"><rect class="cara" x="410.5" y="570.1" width="61.5" height="29.6" rx="7"/><text class="num" x="441.2" y="585.5">5</text><path class="equis" d="M433.6,577.2L448.9,592.6M448.9,577.2L433.6,592.6"/></g></g>
+<g class="mesa" data-n="28" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 28"><rect class="toque" x="637.6" y="564.3" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="575.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="571.3" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="602.6">28</text><path class="equis" d="M651.4,594.7L666.2,609.4M666.2,594.7L651.4,609.4"/></g></g>
+<g class="mesa" data-n="29" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 29"><rect class="toque" x="684.9" y="564.3" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="575.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="571.3" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="602.6">29</text><path class="equis" d="M698.7,594.7L713.5,609.4M713.5,594.7L698.7,609.4"/></g></g>
+<g class="mesa" data-n="19" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 19"><rect class="toque" x="77.2" y="603.3" width="42.4" height="75.5"/><rect class="canto" x="84.2" y="614.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="610.3" width="28.4" height="61.5" rx="7"/><text class="num" x="98.4" y="641.6">19</text><path class="equis" d="M91,633.7L105.8,648.4M105.8,633.7L91,648.4"/></g></g>
+<g class="mesa" data-n="25" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 25"><rect class="toque" x="850.5" y="635.3" width="43.6" height="75.5"/><rect class="canto" x="857.5" y="646.3" width="29.6" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="857.5" y="642.3" width="29.6" height="61.5" rx="7"/><text class="num" x="872.3" y="673.6">25</text><path class="equis" d="M864.6,665.4L880,680.7M880,665.4L864.6,680.7"/></g></g>
+<g class="mesa" data-n="1" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 1"><rect class="toque" x="196.1" y="687" width="75.5" height="42.4"/><rect class="canto" x="203.1" y="698" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="203.1" y="694" width="61.5" height="28.4" rx="7"/><text class="num" x="233.8" y="708.8">1</text><path class="equis" d="M226.4,700.8L241.2,715.6M241.2,700.8L226.4,715.6"/></g></g>
+<g class="mesa" data-n="2" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 2"><rect class="toque" x="443.1" y="687" width="75.5" height="42.4"/><rect class="canto" x="450.1" y="698" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="450.1" y="694" width="61.5" height="28.4" rx="7"/><text class="num" x="480.8" y="708.8">2</text><path class="equis" d="M473.4,700.8L488.2,715.6M488.2,700.8L473.4,715.6"/></g></g>
+<g class="mesa" data-n="30" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 30"><rect class="toque" x="636.5" y="710.9" width="42.4" height="75.5"/><rect class="canto" x="643.5" y="721.9" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="643.5" y="717.9" width="28.4" height="61.5" rx="7"/><text class="num" x="657.7" y="749.2">30</text><path class="equis" d="M650.3,741.3L665.1,756M665.1,741.3L650.3,756"/></g></g>
+<g class="mesa" data-n="31" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 31"><rect class="toque" x="682.6" y="710.9" width="42.4" height="75.5"/><rect class="canto" x="689.6" y="721.9" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="689.6" y="717.9" width="28.4" height="61.5" rx="7"/><text class="num" x="703.8" y="749.2">31</text><path class="equis" d="M696.4,741.3L711.2,756M711.2,741.3L696.4,756"/></g></g>
+<g class="mesa" data-n="9" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 9"><rect class="toque" x="773.6" y="753.5" width="43.6" height="128.7"/><rect class="canto" x="780.6" y="764.5" width="29.6" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="780.6" y="760.5" width="29.6" height="114.7" rx="7"/><text class="num" x="795.4" y="818.5">9</text><path class="equis" d="M787.7,810.2L803.1,825.5M803.1,810.2L787.7,825.5"/></g></g>
+<g class="mesa" data-n="10" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 10"><rect class="toque" x="864.7" y="753.5" width="42.4" height="128.7"/><rect class="canto" x="871.7" y="764.5" width="28.4" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="871.7" y="760.5" width="28.4" height="114.7" rx="7"/><text class="num" x="885.9" y="818.5">10</text><path class="equis" d="M878.5,810.5L893.3,825.2M893.3,810.5L878.5,825.2"/></g></g>
 </g>
 <g class="muro-frente"><rect class="muro-cara" x="531.1" y="969" width="478.9" height="15"/><path class="muro-filo" d="M531.1,969H1010"/><rect class="muro-cara" x="70" y="768" width="461.1" height="15"/><path class="muro-filo" d="M70,768H531.1"/></g>
 </svg>
@@ -388,7 +388,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </section>
 
   <aside class="panel" id="panel" aria-label="Mesa escogida">
-    <p class="p-vacio">Escoge una mesa en el plano o en la lista.</p>
+    <p class="p-vacio">Escoge una mesa en el plano o en la lista de precios.</p>
     <div class="p-cuerpo">
       <div class="p-fila">
         <h2 class="p-mesa" id="pmesa" tabindex="-1" aria-live="polite">Mesa <b>0</b></h2>
@@ -404,7 +404,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
   </aside>
 
-  <section class="clave" id="clave" aria-label="Mesas por zona"></section>
+  <section class="clave" id="clave" aria-label="Precios por mesa"></section>
 </main>
 
 <div class="globo" id="globo" aria-hidden="true"></div>
@@ -421,13 +421,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ===== Datos de las mesas =====
    Salen de web/build.py (VENDIDAS, RESERVADAS, GRUPOS), que también pinta el plano del inicio: lo normal es cambiarlos
    allá y volver a armar. VENDIDAS y RESERVADAS son números de mesa, ej. [3, 12]; vacío = todas disponibles.
-   GRUPOS: cada grupo con sus mesas, las personas que incluye (pax) y su consumo (precio); nombre es opcional y sale
-   junto al rango en la lista. Con null la página dice "por confirmar". La zona de cada mesa (interior o terraza) la
-   trae el plano. */
+   GRUPOS: cada grupo con sus mesas, las personas que incluye (pax) y su consumo (precio); nombre es el de la categoría
+   y sale junto al rango en la lista, en la ficha y en el mensaje de WhatsApp. Con null la página dice "por confirmar".
+   Si un grupo no tiene nombre, se usa la zona que trae el plano (interior o terraza). */
 const VENDIDAS = [];
 const RESERVADAS = [];
-const GRUPOS = [{"nombre": "Interior", "mesas": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], "pax": null, "precio": null}, {"nombre": "Terraza", "mesas": [20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], "pax": null, "precio": null}];
+const GRUPOS = [{"nombre": "Stage", "mesas": [1, 2], "pax": 10, "precio": 70000}, {"nombre": "Front Stage", "mesas": [3, 4, 5], "pax": 10, "precio": 60000}, {"nombre": "Terrace", "mesas": [6, 7, 8, 9, 10], "pax": 10, "precio": 55000}, {"nombre": "Bar", "mesas": [11, 12, 13, 14, 15], "pax": 8, "precio": 50000}, {"nombre": "Lounge", "mesas": [16, 17, 18, 19], "pax": 8, "precio": 40000}, {"nombre": "Entrance & Terrace", "mesas": [20, 21, 22, 23, 24, 25], "pax": 6, "precio": 35000}, {"nombre": "Hallway", "mesas": [26, 27, 28, 29, 30, 31], "pax": 6, "precio": 30000}];
 const MONEDA = 'RD$';
+const DESDE = 'RD$30,000';
 
 (function(){
 'use strict';
@@ -437,7 +438,8 @@ const plano = $('plano'), panel = $('panel'), clave = $('clave');
 const mesas = {}; plano.querySelectorAll('.mesa').forEach(g => mesas[+g.dataset.n] = g);
 const orden = Object.keys(mesas).map(Number).sort((a, b) => a - b);
 const grupoDe = n => GRUPOS.find(g => g.mesas.includes(n)) || { nombre: '', mesas: [n], pax: null, precio: null };
-const zonaDe = n => mesas[n].dataset.zona === 'terraza' ? 'Terraza' : 'Interior';
+const zonaDe = n => grupoDe(n).nombre || (mesas[n].dataset.zona === 'terraza' ? 'Terraza' : 'Interior');
+const zonaTxt = n => grupoDe(n).nombre || zonaDe(n).toLowerCase();        /* dentro de una frase */
 const estado = n => VENDIDAS.map(Number).includes(n) ? 'vendida' : RESERVADAS.map(Number).includes(n) ? 'reservada' : 'libre';
 const miles = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const rango = l => { const s = [...l].sort((a, b) => a - b), o = []; let i = 0;
@@ -446,28 +448,33 @@ const rango = l => { const s = [...l].sort((a, b) => a - b), o = []; let i = 0;
 const precioHtml = g => g.precio ? '<b>' + MONEDA + miles(g.precio) + '</b> de consumo' + (g.pax ? ', ' + g.pax + ' personas' : '') : 'Precio <b>por confirmar</b>';
 const precioCorto = g => g.precio ? (g.pax ? g.pax + ' pax ' : '') + '<b>' + MONEDA + miles(g.precio) + '</b>' : (g.pax ? g.pax + ' pax, precio ' : 'Precio ') + '<b>por confirmar</b>';
 const hayPrecios = GRUPOS.some(g => g.precio);
+const fino = matchMedia('(hover:hover) and (pointer:fine)');
 
-$('lede').innerHTML = orden.length + ' mesas en Larimar. Toca una en el plano o en la lista.' + (hayPrecios ? '' : ' Precios <b>por confirmar</b>.');
+$('lede').innerHTML = orden.length + ' mesas en Larimar. Toca una en el plano o en la lista.' + (hayPrecios ? ' Consumo desde <b>' + DESDE + '</b>.' : ' Precios <b>por confirmar</b>.');
 
 /* estados en el plano */
 orden.forEach(n => { const e = estado(n), g = mesas[n];
   if (e !== 'libre') g.classList.add(e);
-  g.setAttribute('aria-label', 'Mesa ' + n + ', ' + zonaDe(n).toLowerCase() + (e === 'libre' ? '' : ', ' + e));
+  g.setAttribute('aria-label', 'Mesa ' + n + ', ' + zonaTxt(n) + (e === 'libre' ? '' : ', ' + e));
   g.setAttribute('aria-pressed', 'false'); });
 
-/* lista por zona */
-const botones = {};
-if (hayPrecios) clave.insertAdjacentHTML('beforeend', '<div class="c-cab"><span>No.</span><span>Monto consumible</span></div>');
+/* lista de precios: una fila por precio. Tocar la fila escoge la primera mesa libre del rango; tocarla otra vez pasa
+   a la siguiente. Al pasar el cursor se encienden sus mesas en el plano. */
+const botones = {}, filas = [];
+clave.insertAdjacentHTML('beforeend', '<div class="c-cab"><span>No.</span><span>' + (hayPrecios ? 'Monto consumible' : '') + '</span></div>');
 GRUPOS.forEach(g => {
-  const d = document.createElement('div'); d.className = 'grupo';
-  d.innerHTML = '<div class="g-cab"><p class="g-nom"><span class="g-tag">' + rango(g.mesas) + '</span>' + (g.nombre ? '<span>' + g.nombre + '</span>' : '') + '</p><p class="g-pre">' + precioCorto(g) + '</p></div>';
-  const fila = document.createElement('div'); fila.className = 'nums';
-  [...g.mesas].sort((a, b) => a - b).forEach(n => { if (!mesas[n]) return;
-    const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.dataset.n = n;
-    const e = estado(n); if (e !== 'libre') b.classList.add('no');
-    b.setAttribute('aria-label', 'Mesa ' + n + (e === 'libre' ? '' : ', ' + e));
-    fila.appendChild(b); botones[n] = b; });
-  d.appendChild(fila); clave.appendChild(d);
+  const ms = [...g.mesas].sort((a, b) => a - b).filter(n => mesas[n]), libres = () => ms.filter(n => estado(n) === 'libre');
+  const d = document.createElement('button'); d.type = 'button'; d.className = 'grupo';
+  d.innerHTML = '<span class="g-nom"><span class="g-tag">' + rango(ms) + '</span>' + (g.nombre ? '<span>' + g.nombre + '</span>' : '') + '</span><span class="g-pre">' + precioCorto(g) + '</span>';
+  if (!libres().length) { d.classList.add('no'); d.disabled = true; }
+  d.setAttribute('aria-label', 'Mesas ' + rango(ms) + (g.nombre ? ', ' + g.nombre : '') + (g.pax ? ', ' + g.pax + ' personas' : '') + (g.precio ? ', ' + MONEDA + miles(g.precio) + ' de consumo' : '') + (libres().length ? '' : ', vendidas'));
+  const enciende = si => ms.forEach(n => mesas[n].classList.toggle('viva', si && estado(n) !== 'vendida'));
+  d.addEventListener('mouseenter', () => enciende(true)); d.addEventListener('mouseleave', () => enciende(false));
+  d.addEventListener('focus', () => enciende(true)); d.addEventListener('blur', () => enciende(false));
+  d.addEventListener('click', () => { const l = libres(); if (!l.length) return;
+    const i = l.indexOf(actual); escoger(l[(i + 1) % l.length]);
+    if (!fino.matches) plano.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+  clave.appendChild(d); filas.push({ el: d, ms });
 });
 
 /* escoger */
@@ -480,7 +487,7 @@ function pintaPanel(n){
   else if (e === 'reservada') $('pdet').innerHTML = zonaDe(n) + '. <b>Reservada.</b> Escoge otra mesa.';
   else $('pdet').innerHTML = zonaDe(n) + '. ' + precioHtml(g) + '.';
   $('pnota').textContent = g.precio ? 'Te confirmamos la disponibilidad por WhatsApp.' : 'Te respondemos por WhatsApp con el precio y las condiciones.';
-  $('reservar').href = WA + encodeURIComponent('Hola, quiero reservar la mesa ' + n + ' (' + zonaDe(n).toLowerCase() + ') de Brunch in Belén, viernes 25 de diciembre.');
+  $('reservar').href = WA + encodeURIComponent('Hola, quiero reservar la mesa ' + n + ' (' + zonaTxt(n) + ') de Brunch in Belén, viernes 25 de diciembre.');
   const i = orden.indexOf(n), a = orden[(i - 1 + orden.length) % orden.length], s = orden[(i + 1) % orden.length];
   $('prev').querySelector('span').innerHTML = 'Mesa <b>' + a + '</b>'; $('prev').dataset.n = a;
   $('next').querySelector('span').innerHTML = 'Mesa <b>' + s + '</b>'; $('next').dataset.n = s;
@@ -490,6 +497,7 @@ function escoger(n, foco){
   if (actual !== null) { mesas[actual].classList.remove('sel'); mesas[actual].setAttribute('aria-pressed', 'false'); if (botones[actual]) botones[actual].classList.remove('sel'); }
   actual = n; mesas[n].classList.add('sel'); mesas[n].setAttribute('aria-pressed', 'true'); if (botones[n]) botones[n].classList.add('sel');
   mesas[n].parentNode.appendChild(mesas[n]);            /* al frente, para que el borde no quede tapado */
+  filas.forEach(f => f.el.classList.toggle('con', f.ms.includes(n)));
   pintaPanel(n); panel.classList.add('con'); $('pista').classList.add('fuera');
   try { history.replaceState(null, '', '#mesa-' + n); } catch (e) {}
   if (foco) $('pmesa').focus({ preventScroll: true });
@@ -497,16 +505,16 @@ function escoger(n, foco){
 function soltar(){
   if (actual === null) return;
   mesas[actual].classList.remove('sel'); mesas[actual].setAttribute('aria-pressed', 'false'); if (botones[actual]) botones[actual].classList.remove('sel');
-  actual = null; panel.classList.remove('con', 'no');
+  actual = null; panel.classList.remove('con', 'no'); filas.forEach(f => f.el.classList.remove('con'));
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
 }
 
 /* globo con el nombre de la mesa al pasar el cursor (solo con ratón) */
-const globo = $('globo'), fino = matchMedia('(hover:hover) and (pointer:fine)');
+const globo = $('globo');
 function globoEn(n){
   if (!fino.matches) return;
   const e = estado(n), g = grupoDe(n), r = mesas[n].querySelector('.cara').getBoundingClientRect();
-  globo.innerHTML = 'Mesa <b>' + n + '</b>, ' + zonaDe(n).toLowerCase() + (e !== 'libre' ? '. ' + (e === 'vendida' ? 'Vendida' : 'Reservada') : g.precio ? ', ' + MONEDA + miles(g.precio) : '');
+  globo.innerHTML = 'Mesa <b>' + n + '</b>, ' + zonaTxt(n) + (e !== 'libre' ? '. ' + (e === 'vendida' ? 'Vendida' : 'Reservada') : g.precio ? ', ' + MONEDA + miles(g.precio) : '');
   globo.style.left = (r.left + r.width / 2) + 'px'; globo.style.top = (r.top - 10) + 'px'; globo.classList.add('ver');
 }
 addEventListener('scroll', () => globo.classList.remove('ver'), { passive: true });
