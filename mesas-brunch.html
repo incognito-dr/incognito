@@ -106,6 +106,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mesa.vendida .cara{fill:#143A2B}
 .mesa.vendida .num{display:none}
 .mesa.vendida .equis{display:block}
+.mesa.cerrada{cursor:default}
+.velo{fill:#020A07;fill-opacity:.6;cursor:default}
+.terraza-cerrada .piso-terraza{display:none}      /* cerrada no lleva su piso más claro: debajo del velo queda más oscura que el interior */
+.terraza-cerrada .rot-terraza{fill:var(--hueso);font-weight:700;font-size:19px}
+.rot-terraza .pronto{font-weight:300}
 
 /* lista de precios: una fila por precio; tocar una fila escoge una mesa de ese rango */
 .clave{grid-area:clave;margin-top:clamp(16px,2vw,22px);border-top:1px solid var(--raya)}
@@ -122,6 +127,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .grupo.no{cursor:default}
 .grupo.no .g-tag{background:#143A2B;color:rgba(238,232,218,.45)}
 .grupo.no .g-nom span:last-child,.grupo.no .g-pre,.grupo.no .g-pre b{color:rgba(238,232,218,.38)}
+.grupo.pronto .g-pre{color:rgba(238,232,218,.6)}
 
 /* mesa escogida */
 .panel{grid-area:panel;margin-top:clamp(18px,2.2vw,26px);padding-top:clamp(16px,2vw,22px);border-top:1px solid var(--raya)}
@@ -205,7 +211,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <section class="mapa" aria-label="Plano de mesas">
     <div class="lienzo">
-<svg id="plano" viewBox="34 20 1012 1000" role="group" aria-label="Plano de Larimar con las 31 mesas">
+<svg id="plano" class="terraza-cerrada" viewBox="34 20 1012 1000" role="group" aria-label="Plano de Larimar con las 31 mesas">
 <rect id="fondo" x="34" y="20" width="1012" height="1000" fill="transparent"/>
 <g class="muro"><polygon class="muro-cara" points="70,81 1010,81 1010,969 531.1,969 531.1,768 70,768"/><polygon class="muro-borde" points="70,81 1010,81 1010,969 531.1,969 531.1,768 70,768"/></g>
 <polygon class="piso" points="70,96 1010,96 1010,984 531.1,984 531.1,783 70,783"/>
@@ -347,7 +353,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <rect class="silla" x="852.2" y="854.4" width="13" height="13" rx="4"/>
 <rect class="banca" x="910.7" y="752.2" width="24.8" height="131.2" rx="7"/>
 <rect class="banca" x="910.7" y="191.8" width="24.8" height="131.2" rx="7"/>
-<text class="rot rot-terraza" transform="translate(921 536) rotate(-90)">Terrace</text>
 <g id="mesas">
 <g class="mesa" data-n="16" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 16"><rect class="toque" x="77.2" y="158.8" width="42.4" height="75.5"/><rect class="canto" x="84.2" y="169.8" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="165.8" width="28.4" height="61.5" rx="7"/><text class="num" x="98.4" y="197.2">16</text><path class="equis" d="M91,189.2L105.8,203.9M105.8,189.2L91,203.9"/></g></g>
 <g class="mesa" data-n="11" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 11"><rect class="toque" x="191.9" y="175.3" width="74.3" height="42.4"/><rect class="canto" x="198.9" y="186.3" width="60.3" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="198.9" y="182.3" width="60.3" height="28.4" rx="7"/><text class="num" x="229.1" y="197.1">11</text><path class="equis" d="M221.7,189.1L236.4,203.9M236.4,189.1L221.7,203.9"/></g></g>
@@ -356,31 +361,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <g class="mesa" data-n="14" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 14"><rect class="toque" x="403.5" y="175.3" width="75.5" height="42.4"/><rect class="canto" x="410.5" y="186.3" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="410.5" y="182.3" width="61.5" height="28.4" rx="7"/><text class="num" x="441.2" y="197.1">14</text><path class="equis" d="M433.9,189.1L448.6,203.9M448.6,189.1L433.9,203.9"/></g></g>
 <g class="mesa" data-n="15" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 15"><rect class="toque" x="474.5" y="175.3" width="75.5" height="42.4"/><rect class="canto" x="481.5" y="186.3" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="481.5" y="182.3" width="61.5" height="28.4" rx="7"/><text class="num" x="512.2" y="197.1">15</text><path class="equis" d="M504.9,189.1L519.6,203.9M519.6,189.1L504.9,203.9"/></g></g>
 <g class="mesa" data-n="20" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 20"><rect class="toque" x="637.6" y="189.5" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="200.5" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="196.5" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="227.8">20</text><path class="equis" d="M651.4,219.9L666.2,234.6M666.2,219.9L651.4,234.6"/></g></g>
-<g class="mesa" data-n="21" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 21"><rect class="toque" x="684.9" y="189.5" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="200.5" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="196.5" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="227.8">21</text><path class="equis" d="M698.7,219.9L713.5,234.6M713.5,219.9L698.7,234.6"/></g></g>
-<g class="mesa" data-n="6" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 6"><rect class="toque" x="767.7" y="193.1" width="42.4" height="129.9"/><rect class="canto" x="774.7" y="204.1" width="28.4" height="115.9" rx="7"/><g class="tapa"><rect class="cara" x="774.7" y="200.1" width="28.4" height="115.9" rx="7"/><text class="num" x="788.9" y="258.7">6</text><path class="equis" d="M781.5,250.7L796.3,265.4M796.3,250.7L781.5,265.4"/></g></g>
-<g class="mesa" data-n="7" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 7"><rect class="toque" x="864.7" y="193.1" width="43.6" height="128.7"/><rect class="canto" x="871.7" y="204.1" width="29.6" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="871.7" y="200.1" width="29.6" height="114.7" rx="7"/><text class="num" x="886.5" y="258.1">7</text><path class="equis" d="M878.8,249.8L894.2,265.1M894.2,249.8L878.8,265.1"/></g></g>
+<g class="mesa cerrada" data-n="21" data-zona="terraza" role="img" aria-label="Mesa 21, terraza, próximamente"><rect class="toque" x="684.9" y="189.5" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="200.5" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="196.5" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="227.8">21</text><path class="equis" d="M698.7,219.9L713.5,234.6M713.5,219.9L698.7,234.6"/></g></g>
+<g class="mesa cerrada" data-n="6" data-zona="terraza" role="img" aria-label="Mesa 6, terraza, próximamente"><rect class="toque" x="767.7" y="193.1" width="42.4" height="129.9"/><rect class="canto" x="774.7" y="204.1" width="28.4" height="115.9" rx="7"/><g class="tapa"><rect class="cara" x="774.7" y="200.1" width="28.4" height="115.9" rx="7"/><text class="num" x="788.9" y="258.7">6</text><path class="equis" d="M781.5,250.7L796.3,265.4M796.3,250.7L781.5,265.4"/></g></g>
+<g class="mesa cerrada" data-n="7" data-zona="terraza" role="img" aria-label="Mesa 7, terraza, próximamente"><rect class="toque" x="864.7" y="193.1" width="43.6" height="128.7"/><rect class="canto" x="871.7" y="204.1" width="29.6" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="871.7" y="200.1" width="29.6" height="114.7" rx="7"/><text class="num" x="886.5" y="258.1">7</text><path class="equis" d="M878.8,249.8L894.2,265.1M894.2,249.8L878.8,265.1"/></g></g>
 <g class="mesa" data-n="17" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 17"><rect class="toque" x="77.2" y="304.2" width="42.4" height="76.7"/><rect class="canto" x="84.2" y="315.2" width="28.4" height="62.7" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="311.2" width="28.4" height="62.7" rx="7"/><text class="num" x="98.4" y="343.2">17</text><path class="equis" d="M91,335.2L105.8,349.9M105.8,335.2L91,349.9"/></g></g>
 <g class="mesa" data-n="22" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 22"><rect class="toque" x="637.6" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="374.5">22</text><path class="equis" d="M651.4,366.5L666.2,381.2M666.2,366.5L651.4,381.2"/></g></g>
-<g class="mesa" data-n="23" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 23"><rect class="toque" x="684.9" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="374.5">23</text><path class="equis" d="M698.7,366.5L713.5,381.2M713.5,366.5L698.7,381.2"/></g></g>
-<g class="mesa" data-n="24" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 24"><rect class="toque" x="850.5" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="857.5" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="857.5" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="871.7" y="374.5">24</text><path class="equis" d="M864.3,366.5L879.1,381.2M879.1,366.5L864.3,381.2"/></g></g>
+<g class="mesa cerrada" data-n="23" data-zona="terraza" role="img" aria-label="Mesa 23, terraza, próximamente"><rect class="toque" x="684.9" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="374.5">23</text><path class="equis" d="M698.7,366.5L713.5,381.2M713.5,366.5L698.7,381.2"/></g></g>
+<g class="mesa cerrada" data-n="24" data-zona="terraza" role="img" aria-label="Mesa 24, terraza, próximamente"><rect class="toque" x="850.5" y="336.1" width="42.4" height="75.5"/><rect class="canto" x="857.5" y="347.1" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="857.5" y="343.1" width="28.4" height="61.5" rx="7"/><text class="num" x="871.7" y="374.5">24</text><path class="equis" d="M864.3,366.5L879.1,381.2M879.1,366.5L864.3,381.2"/></g></g>
 <g class="mesa" data-n="18" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 18"><rect class="toque" x="77.2" y="385.8" width="42.4" height="76.7"/><rect class="canto" x="84.2" y="396.8" width="28.4" height="62.7" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="392.8" width="28.4" height="62.7" rx="7"/><text class="num" x="98.4" y="424.8">18</text><path class="equis" d="M91,416.8L105.8,431.5M105.8,416.8L91,431.5"/></g></g>
 <g class="mesa" data-n="26" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 26"><rect class="toque" x="637.6" y="417.7" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="428.7" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="424.7" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="456.1">26</text><path class="equis" d="M651.4,448.1L666.2,462.8M666.2,448.1L651.4,462.8"/></g></g>
-<g class="mesa" data-n="27" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 27"><rect class="toque" x="684.9" y="417.7" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="428.7" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="424.7" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="456.1">27</text><path class="equis" d="M698.7,448.1L713.5,462.8M713.5,448.1L698.7,462.8"/></g></g>
-<g class="mesa" data-n="8" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 8"><rect class="toque" x="773.6" y="422.4" width="42.4" height="128.7"/><rect class="canto" x="780.6" y="433.4" width="28.4" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="780.6" y="429.4" width="28.4" height="114.7" rx="7"/><text class="num" x="794.8" y="487.4">8</text><path class="equis" d="M787.4,479.4L802.2,494.1M802.2,479.4L787.4,494.1"/></g></g>
+<g class="mesa cerrada" data-n="27" data-zona="terraza" role="img" aria-label="Mesa 27, terraza, próximamente"><rect class="toque" x="684.9" y="417.7" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="428.7" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="424.7" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="456.1">27</text><path class="equis" d="M698.7,448.1L713.5,462.8M713.5,448.1L698.7,462.8"/></g></g>
+<g class="mesa cerrada" data-n="8" data-zona="terraza" role="img" aria-label="Mesa 8, terraza, próximamente"><rect class="toque" x="773.6" y="422.4" width="42.4" height="128.7"/><rect class="canto" x="780.6" y="433.4" width="28.4" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="780.6" y="429.4" width="28.4" height="114.7" rx="7"/><text class="num" x="794.8" y="487.4">8</text><path class="equis" d="M787.4,479.4L802.2,494.1M802.2,479.4L787.4,494.1"/></g></g>
 <g class="mesa" data-n="3" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 3"><rect class="toque" x="262.8" y="563.1" width="74.3" height="43.6"/><rect class="canto" x="269.8" y="574.1" width="60.3" height="29.6" rx="7"/><g class="tapa"><rect class="cara" x="269.8" y="570.1" width="60.3" height="29.6" rx="7"/><text class="num" x="299.9" y="585.5">3</text><path class="equis" d="M292.3,577.2L307.6,592.6M307.6,577.2L292.3,592.6"/></g></g>
 <g class="mesa" data-n="4" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 4"><rect class="toque" x="332.6" y="563.1" width="75.5" height="43.6"/><rect class="canto" x="339.6" y="574.1" width="61.5" height="29.6" rx="7"/><g class="tapa"><rect class="cara" x="339.6" y="570.1" width="61.5" height="29.6" rx="7"/><text class="num" x="370.4" y="585.5">4</text><path class="equis" d="M362.7,577.2L378,592.6M378,577.2L362.7,592.6"/></g></g>
 <g class="mesa" data-n="5" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 5"><rect class="toque" x="403.5" y="563.1" width="75.5" height="43.6"/><rect class="canto" x="410.5" y="574.1" width="61.5" height="29.6" rx="7"/><g class="tapa"><rect class="cara" x="410.5" y="570.1" width="61.5" height="29.6" rx="7"/><text class="num" x="441.2" y="585.5">5</text><path class="equis" d="M433.6,577.2L448.9,592.6M448.9,577.2L433.6,592.6"/></g></g>
 <g class="mesa" data-n="28" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 28"><rect class="toque" x="637.6" y="564.3" width="42.4" height="75.5"/><rect class="canto" x="644.6" y="575.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="644.6" y="571.3" width="28.4" height="61.5" rx="7"/><text class="num" x="658.8" y="602.6">28</text><path class="equis" d="M651.4,594.7L666.2,609.4M666.2,594.7L651.4,609.4"/></g></g>
-<g class="mesa" data-n="29" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 29"><rect class="toque" x="684.9" y="564.3" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="575.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="571.3" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="602.6">29</text><path class="equis" d="M698.7,594.7L713.5,609.4M713.5,594.7L698.7,609.4"/></g></g>
+<g class="mesa cerrada" data-n="29" data-zona="terraza" role="img" aria-label="Mesa 29, terraza, próximamente"><rect class="toque" x="684.9" y="564.3" width="42.4" height="75.5"/><rect class="canto" x="691.9" y="575.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="691.9" y="571.3" width="28.4" height="61.5" rx="7"/><text class="num" x="706.1" y="602.6">29</text><path class="equis" d="M698.7,594.7L713.5,609.4M713.5,594.7L698.7,609.4"/></g></g>
 <g class="mesa" data-n="19" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 19"><rect class="toque" x="77.2" y="603.3" width="42.4" height="75.5"/><rect class="canto" x="84.2" y="614.3" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="84.2" y="610.3" width="28.4" height="61.5" rx="7"/><text class="num" x="98.4" y="641.6">19</text><path class="equis" d="M91,633.7L105.8,648.4M105.8,633.7L91,648.4"/></g></g>
-<g class="mesa" data-n="25" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 25"><rect class="toque" x="850.5" y="635.3" width="43.6" height="75.5"/><rect class="canto" x="857.5" y="646.3" width="29.6" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="857.5" y="642.3" width="29.6" height="61.5" rx="7"/><text class="num" x="872.3" y="673.6">25</text><path class="equis" d="M864.6,665.4L880,680.7M880,665.4L864.6,680.7"/></g></g>
+<g class="mesa cerrada" data-n="25" data-zona="terraza" role="img" aria-label="Mesa 25, terraza, próximamente"><rect class="toque" x="850.5" y="635.3" width="43.6" height="75.5"/><rect class="canto" x="857.5" y="646.3" width="29.6" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="857.5" y="642.3" width="29.6" height="61.5" rx="7"/><text class="num" x="872.3" y="673.6">25</text><path class="equis" d="M864.6,665.4L880,680.7M880,665.4L864.6,680.7"/></g></g>
 <g class="mesa" data-n="1" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 1"><rect class="toque" x="196.1" y="687" width="75.5" height="42.4"/><rect class="canto" x="203.1" y="698" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="203.1" y="694" width="61.5" height="28.4" rx="7"/><text class="num" x="233.8" y="708.8">1</text><path class="equis" d="M226.4,700.8L241.2,715.6M241.2,700.8L226.4,715.6"/></g></g>
 <g class="mesa" data-n="2" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 2"><rect class="toque" x="443.1" y="687" width="75.5" height="42.4"/><rect class="canto" x="450.1" y="698" width="61.5" height="28.4" rx="7"/><g class="tapa"><rect class="cara" x="450.1" y="694" width="61.5" height="28.4" rx="7"/><text class="num" x="480.8" y="708.8">2</text><path class="equis" d="M473.4,700.8L488.2,715.6M488.2,700.8L473.4,715.6"/></g></g>
 <g class="mesa" data-n="30" data-zona="interior" tabindex="0" role="button" aria-label="Mesa 30"><rect class="toque" x="636.5" y="710.9" width="42.4" height="75.5"/><rect class="canto" x="643.5" y="721.9" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="643.5" y="717.9" width="28.4" height="61.5" rx="7"/><text class="num" x="657.7" y="749.2">30</text><path class="equis" d="M650.3,741.3L665.1,756M665.1,741.3L650.3,756"/></g></g>
-<g class="mesa" data-n="31" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 31"><rect class="toque" x="682.6" y="710.9" width="42.4" height="75.5"/><rect class="canto" x="689.6" y="721.9" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="689.6" y="717.9" width="28.4" height="61.5" rx="7"/><text class="num" x="703.8" y="749.2">31</text><path class="equis" d="M696.4,741.3L711.2,756M711.2,741.3L696.4,756"/></g></g>
-<g class="mesa" data-n="9" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 9"><rect class="toque" x="773.6" y="753.5" width="43.6" height="128.7"/><rect class="canto" x="780.6" y="764.5" width="29.6" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="780.6" y="760.5" width="29.6" height="114.7" rx="7"/><text class="num" x="795.4" y="818.5">9</text><path class="equis" d="M787.7,810.2L803.1,825.5M803.1,810.2L787.7,825.5"/></g></g>
-<g class="mesa" data-n="10" data-zona="terraza" tabindex="0" role="button" aria-label="Mesa 10"><rect class="toque" x="864.7" y="753.5" width="42.4" height="128.7"/><rect class="canto" x="871.7" y="764.5" width="28.4" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="871.7" y="760.5" width="28.4" height="114.7" rx="7"/><text class="num" x="885.9" y="818.5">10</text><path class="equis" d="M878.5,810.5L893.3,825.2M893.3,810.5L878.5,825.2"/></g></g>
+<g class="mesa cerrada" data-n="31" data-zona="terraza" role="img" aria-label="Mesa 31, terraza, próximamente"><rect class="toque" x="682.6" y="710.9" width="42.4" height="75.5"/><rect class="canto" x="689.6" y="721.9" width="28.4" height="61.5" rx="7"/><g class="tapa"><rect class="cara" x="689.6" y="717.9" width="28.4" height="61.5" rx="7"/><text class="num" x="703.8" y="749.2">31</text><path class="equis" d="M696.4,741.3L711.2,756M711.2,741.3L696.4,756"/></g></g>
+<g class="mesa cerrada" data-n="9" data-zona="terraza" role="img" aria-label="Mesa 9, terraza, próximamente"><rect class="toque" x="773.6" y="753.5" width="43.6" height="128.7"/><rect class="canto" x="780.6" y="764.5" width="29.6" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="780.6" y="760.5" width="29.6" height="114.7" rx="7"/><text class="num" x="795.4" y="818.5">9</text><path class="equis" d="M787.7,810.2L803.1,825.5M803.1,810.2L787.7,825.5"/></g></g>
+<g class="mesa cerrada" data-n="10" data-zona="terraza" role="img" aria-label="Mesa 10, terraza, próximamente"><rect class="toque" x="864.7" y="753.5" width="42.4" height="128.7"/><rect class="canto" x="871.7" y="764.5" width="28.4" height="114.7" rx="7"/><g class="tapa"><rect class="cara" x="871.7" y="760.5" width="28.4" height="114.7" rx="7"/><text class="num" x="885.9" y="818.5">10</text><path class="equis" d="M878.5,810.5L893.3,825.2M893.3,810.5L878.5,825.2"/></g></g>
 </g>
+<polygon class="velo" points="682.5,98.5 1007.5,98.5 1007.5,984 725.5,984 725.5,881 682.5,881"/>
+<text class="rot rot-terraza" transform="translate(921 529.3) rotate(-90)">Terrace <tspan class="pronto">coming soon</tspan></text>
 <g class="muro-frente"><rect class="muro-cara" x="531.1" y="969" width="478.9" height="15"/><path class="muro-filo" d="M531.1,969H1010"/><rect class="muro-cara" x="70" y="768" width="461.1" height="15"/><path class="muro-filo" d="M70,768H531.1"/></g>
 </svg>
     </div>
@@ -426,7 +433,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    Si un grupo no tiene nombre, se usa la zona que trae el plano (interior o terraza). */
 const VENDIDAS = [];
 const RESERVADAS = [];
-const GRUPOS = [{"nombre": "Stage", "mesas": [1, 2], "pax": 10, "precio": 70000}, {"nombre": "Front Stage", "mesas": [3, 4, 5], "pax": 10, "precio": 60000}, {"nombre": "Terrace", "mesas": [6, 7, 8, 9, 10], "pax": 10, "precio": 55000}, {"nombre": "Bar", "mesas": [11, 12, 13, 14, 15], "pax": 8, "precio": 50000}, {"nombre": "Lounge", "mesas": [16, 17, 18, 19], "pax": 8, "precio": 40000}, {"nombre": "Entrance & Terrace", "mesas": [20, 21, 22, 23, 24, 25], "pax": 6, "precio": 35000}, {"nombre": "Hallway", "mesas": [26, 27, 28, 29, 30, 31], "pax": 6, "precio": 30000}];
+const GRUPOS = [{"nombre": "Stage", "mesas": [1, 2], "pax": 10, "precio": 70000}, {"nombre": "Front Stage", "mesas": [3, 4, 5], "pax": 10, "precio": 60000}, {"nombre": "Terrace", "mesas": [6, 7, 8, 9, 10], "pax": 10, "precio": 55000}, {"nombre": "Bar", "mesas": [11, 12, 13, 14, 15], "pax": 8, "precio": 50000}, {"nombre": "Lounge", "mesas": [16, 17, 18, 19], "pax": 8, "precio": 40000}, {"nombre": "Entrance", "mesas": [20, 21, 22, 23, 24, 25], "pax": 6, "precio": 35000}, {"nombre": "Hallway", "mesas": [26, 27, 28, 29, 30, 31], "pax": 6, "precio": 30000}];
 const MONEDA = 'RD$';
 const DESDE = 'RD$30,000';
 
@@ -440,7 +447,11 @@ const orden = Object.keys(mesas).map(Number).sort((a, b) => a - b);
 const grupoDe = n => GRUPOS.find(g => g.mesas.includes(n)) || { nombre: '', mesas: [n], pax: null, precio: null };
 const zonaDe = n => grupoDe(n).nombre || (mesas[n].dataset.zona === 'terraza' ? 'Terraza' : 'Interior');
 const zonaTxt = n => grupoDe(n).nombre || zonaDe(n).toLowerCase();        /* dentro de una frase */
-const estado = n => VENDIDAS.map(Number).includes(n) ? 'vendida' : RESERVADAS.map(Number).includes(n) ? 'reservada' : 'libre';
+/* cerrada: la mesa todavía no se puede reservar (la terraza, mientras web/build.py tenga TERRAZA_ABIERTA = False). Viene
+   puesta en el plano; aquí solo se respeta: no se escoge, no se enciende y no entra en la lista. */
+const cerrada = n => mesas[n].classList.contains('cerrada');
+const estado = n => cerrada(n) ? 'cerrada' : VENDIDAS.map(Number).includes(n) ? 'vendida' : RESERVADAS.map(Number).includes(n) ? 'reservada' : 'libre';
+const abiertas = orden.filter(n => !cerrada(n));
 const miles = v => String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 const rango = l => { const s = [...l].sort((a, b) => a - b), o = []; let i = 0;
   while (i < s.length) { let j = i; while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++; o.push(j > i ? s[i] + ' a ' + s[j] : String(s[i])); i = j + 1; }
@@ -450,10 +461,10 @@ const precioCorto = g => g.precio ? (g.pax ? g.pax + ' pax ' : '') + '<b>' + MON
 const hayPrecios = GRUPOS.some(g => g.precio);
 const fino = matchMedia('(hover:hover) and (pointer:fine)');
 
-$('lede').innerHTML = orden.length + ' mesas en Larimar. Toca una en el plano o en la lista.' + (hayPrecios ? ' Consumo desde <b>' + DESDE + '</b>.' : ' Precios <b>por confirmar</b>.');
+$('lede').innerHTML = orden.length + ' mesas en Larimar. Toca una en el plano o en la lista.' + (hayPrecios ? ' Consumo desde <b>' + DESDE + '</b>.' : ' Precios <b>por confirmar</b>.') + ' La terraza abre <b>próximamente</b>.';
 
 /* estados en el plano */
-orden.forEach(n => { const e = estado(n), g = mesas[n];
+abiertas.forEach(n => { const e = estado(n), g = mesas[n];
   if (e !== 'libre') g.classList.add(e);
   g.setAttribute('aria-label', 'Mesa ' + n + ', ' + zonaTxt(n) + (e === 'libre' ? '' : ', ' + e));
   g.setAttribute('aria-pressed', 'false'); });
@@ -463,12 +474,15 @@ orden.forEach(n => { const e = estado(n), g = mesas[n];
 const botones = {}, filas = [];
 clave.insertAdjacentHTML('beforeend', '<div class="c-cab"><span>No.</span><span>' + (hayPrecios ? 'Monto consumible' : '') + '</span></div>');
 GRUPOS.forEach(g => {
-  const ms = [...g.mesas].sort((a, b) => a - b).filter(n => mesas[n]), libres = () => ms.filter(n => estado(n) === 'libre');
+  /* de cada fila solo cuentan las mesas que ya se pueden reservar; si todas están cerradas, la fila dice "Próximamente" */
+  const todas = [...g.mesas].sort((a, b) => a - b).filter(n => mesas[n]), abre = todas.filter(n => !cerrada(n)), pronto = !abre.length;
+  const ms = pronto ? todas : abre, libres = () => abre.filter(n => estado(n) === 'libre');
   const d = document.createElement('button'); d.type = 'button'; d.className = 'grupo';
-  d.innerHTML = '<span class="g-nom"><span class="g-tag">' + rango(ms) + '</span>' + (g.nombre ? '<span>' + g.nombre + '</span>' : '') + '</span><span class="g-pre">' + precioCorto(g) + '</span>';
+  d.innerHTML = '<span class="g-nom"><span class="g-tag">' + rango(ms) + '</span>' + (g.nombre ? '<span>' + g.nombre + '</span>' : '') + '</span><span class="g-pre">' + (pronto ? 'Próximamente' : precioCorto(g)) + '</span>';
   if (!libres().length) { d.classList.add('no'); d.disabled = true; }
-  d.setAttribute('aria-label', 'Mesas ' + rango(ms) + (g.nombre ? ', ' + g.nombre : '') + (g.pax ? ', ' + g.pax + ' personas' : '') + (g.precio ? ', ' + MONEDA + miles(g.precio) + ' de consumo' : '') + (libres().length ? '' : ', vendidas'));
-  const enciende = si => ms.forEach(n => mesas[n].classList.toggle('viva', si && estado(n) !== 'vendida'));
+  if (pronto) d.classList.add('pronto');
+  d.setAttribute('aria-label', 'Mesas ' + rango(ms) + (g.nombre ? ', ' + g.nombre : '') + (pronto ? ', próximamente' : (g.pax ? ', ' + g.pax + ' personas' : '') + (g.precio ? ', ' + MONEDA + miles(g.precio) + ' de consumo' : '') + (libres().length ? '' : ', vendidas')));
+  const enciende = si => abre.forEach(n => mesas[n].classList.toggle('viva', si && estado(n) !== 'vendida'));
   d.addEventListener('mouseenter', () => enciende(true)); d.addEventListener('mouseleave', () => enciende(false));
   d.addEventListener('focus', () => enciende(true)); d.addEventListener('blur', () => enciende(false));
   d.addEventListener('click', () => { const l = libres(); if (!l.length) return;
@@ -488,12 +502,12 @@ function pintaPanel(n){
   else $('pdet').innerHTML = zonaDe(n) + '. ' + precioHtml(g) + '.';
   $('pnota').textContent = g.precio ? 'Te confirmamos la disponibilidad por WhatsApp.' : 'Te respondemos por WhatsApp con el precio y las condiciones.';
   $('reservar').href = WA + encodeURIComponent('Hola, quiero reservar la mesa ' + n + ' (' + zonaTxt(n) + ') de Brunch in Belén, viernes 25 de diciembre.');
-  const i = orden.indexOf(n), a = orden[(i - 1 + orden.length) % orden.length], s = orden[(i + 1) % orden.length];
+  const i = abiertas.indexOf(n), a = abiertas[(i - 1 + abiertas.length) % abiertas.length], s = abiertas[(i + 1) % abiertas.length];
   $('prev').querySelector('span').innerHTML = 'Mesa <b>' + a + '</b>'; $('prev').dataset.n = a;
   $('next').querySelector('span').innerHTML = 'Mesa <b>' + s + '</b>'; $('next').dataset.n = s;
 }
 function escoger(n, foco){
-  n = +n; if (!mesas[n]) return;
+  n = +n; if (!mesas[n] || cerrada(n)) return;
   if (actual !== null) { mesas[actual].classList.remove('sel'); mesas[actual].setAttribute('aria-pressed', 'false'); if (botones[actual]) botones[actual].classList.remove('sel'); }
   actual = n; mesas[n].classList.add('sel'); mesas[n].setAttribute('aria-pressed', 'true'); if (botones[n]) botones[n].classList.add('sel');
   mesas[n].parentNode.appendChild(mesas[n]);            /* al frente, para que el borde no quede tapado */
@@ -521,7 +535,7 @@ addEventListener('scroll', () => globo.classList.remove('ver'), { passive: true 
 
 /* plano: clic, teclado y resalte cruzado con la lista */
 const viva = (n, si) => { if (mesas[n]) mesas[n].classList.toggle('viva', si && estado(n) !== 'vendida'); if (botones[n]) botones[n].classList.toggle('viva', si); };
-orden.forEach(n => { const g = mesas[n];
+abiertas.forEach(n => { const g = mesas[n];
   g.addEventListener('click', () => escoger(n));
   g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); escoger(n, true); } });
   g.addEventListener('mouseenter', () => { if (botones[n]) botones[n].classList.add('viva'); globoEn(n); });
@@ -534,10 +548,14 @@ Object.keys(botones).forEach(k => { const n = +k, b = botones[n];
 });
 /* toque con margen: en el teléfono las mesas quedan pequeñas, así que un toque cerca de una cuenta como en ella;
    fuera de las mesas, se suelta la que estaba escogida */
+let tVelo = 0;
 plano.addEventListener('click', e => {
+  if (e.target.closest('.velo')) {          /* la terraza cerrada: no escoge nada; solo avisa donde se tocó */
+    globo.innerHTML = 'Terrace, <b>próximamente</b>'; globo.style.left = e.clientX + 'px'; globo.style.top = (e.clientY - 12) + 'px';
+    globo.classList.add('ver'); clearTimeout(tVelo); tVelo = setTimeout(() => globo.classList.remove('ver'), 1700); return; }
   if (e.target.closest('.mesa')) return;
   let cerca = null, dmin = fino.matches ? 0 : 26;
-  if (dmin) orden.forEach(n => { const r = mesas[n].querySelector('.cara').getBoundingClientRect(),
+  if (dmin) abiertas.forEach(n => { const r = mesas[n].querySelector('.cara').getBoundingClientRect(),
     d = Math.hypot(Math.max(r.left - e.clientX, 0, e.clientX - r.right), Math.max(r.top - e.clientY, 0, e.clientY - r.bottom));
     if (d < dmin) { dmin = d; cerca = n; } });
   if (cerca !== null) escoger(cerca); else soltar();
