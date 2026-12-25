@@ -28,6 +28,10 @@
       "dest": "/mesas-brunch.html"
     },
     {
+      "src": "^/prefixmenu/?$",
+      "dest": "/prefixmenu.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/$1"
     }
